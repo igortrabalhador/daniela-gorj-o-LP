@@ -39,7 +39,6 @@ export const ConsultationSection: React.FC = () => {
     >
       <div className="wrap consultation-grid">
         <div className="consultation-sticky">
-          <p className="eyebrow">{consultation.eyebrow}</p>
           <h2 id="consulta-heading" className="section-h2">
             {consultation.heading}
           </h2>

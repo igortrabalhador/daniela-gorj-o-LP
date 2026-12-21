@@ -27,7 +27,6 @@ export const AboutSection: React.FC = () => {
         </div>
 
         <div>
-          <p className="eyebrow">{about.eyebrow}</p>
           <h2 id="sobre-heading" className="section-h2">
             {about.heading}
           </h2>

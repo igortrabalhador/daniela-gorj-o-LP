@@ -83,9 +83,9 @@ export const App: React.FC = () => {
           clearProps: 'transform,opacity',
         });
 
-        // 2. Parallax Hero (gentle transform inside overflow-hidden frame)
+        // 2. Parallax Hero (gentle vertical drift on arch cutout)
         gsap.to('[data-hero-parallax]', {
-          yPercent: 7,
+          yPercent: 4,
           ease: 'none',
           scrollTrigger: {
             trigger: '#topo',

@@ -107,8 +107,8 @@ export const SITE_CONFIG = {
     subtitle:
       'A Dra. Daniela Gorjão acompanha a saúde do coração da mulher a partir dos 35 anos, com atenção às mudanças da menopausa. São 29 anos de medicina dedicados à prevenção e ao cuidado próximo.',
     image: './images/daniela-hero.webp',
-    imageWidth: 1024,
-    imageHeight: 1024,
+    imageWidth: 762,
+    imageHeight: 986,
     imageAlt: 'Dra. Daniela Gorjão, cardiologista da mulher em Salvador, no consultório',
     trustBadges: [
       'CRM-BA 18342',
@@ -375,7 +375,5 @@ export const SITE_CONFIG = {
     responsibleValue:
       'Dra. Daniela Soares Gorjão · Médica Cardiologista · CRM-BA 18342 · RQE 13529 | 8264',
     disclaimer: 'Conteúdo informativo. Não substitui consulta médica.',
-    photoCredit: 'Foto atmosférica do rodapé: acervo de contexto licenciado da identidade visual.',
-    duotoneImage: './images/contexto-terrace.webp',
   },
 } as const;

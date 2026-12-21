@@ -17,10 +17,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ heroRef }) => {
 
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <p className="hero-eyebrow" data-hero-fade>
-            {hero.eyebrow}
-          </p>
-
           <h1 id="hero-heading" className="hero-h1">
             <span className="hero-h1__mask">
               <span className="hero-h1__line" data-hero-mask>

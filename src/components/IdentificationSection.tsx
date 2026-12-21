@@ -14,7 +14,6 @@ export const IdentificationSection: React.FC = () => {
     >
       <div className="wrap identification-grid">
         <div className="identification-sticky">
-          <p className="eyebrow">{identification.eyebrow}</p>
           <h2 id="identificacao-heading" className="section-h2">
             <span className="identification-h2__upper">{identification.headingUpper}</span>{' '}
             <span className="identification-h2__lower">{identification.headingLower}</span>

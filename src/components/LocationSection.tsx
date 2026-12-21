@@ -12,7 +12,6 @@ export const LocationSection: React.FC = () => {
       aria-labelledby="consultorio-heading"
     >
       <div className="wrap">
-        <p className="eyebrow">{location.eyebrow}</p>
         <h2 id="consultorio-heading" className="section-h2">
           {location.heading}
         </h2>

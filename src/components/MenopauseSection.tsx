@@ -17,7 +17,6 @@ export const MenopauseSection: React.FC = () => {
 
       <div className="wrap menopause-grid">
         <div>
-          <p className="eyebrow">{menopause.eyebrow}</p>
           <h2 id="menopausa-heading" className="section-h2">
             <span>{menopause.headingLine1}</span>{' '}
             <span className="menopause-h2__upper">{menopause.headingLine2Upper}</span>

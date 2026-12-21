@@ -25,7 +25,6 @@ export const SocialProofSection: React.FC = () => {
       aria-labelledby="pacientes-heading"
     >
       <div className="wrap">
-        <p className="eyebrow">{socialProof.eyebrow}</p>
         <h2 id="pacientes-heading" className="section-h2">
           {socialProof.heading}
         </h2>
@@ -154,9 +153,6 @@ export const SocialProofSection: React.FC = () => {
           <div className="modal-card">
             <div className="modal-header">
               <div>
-                <p className="eyebrow" style={{ marginBottom: 8 }}>
-                  {selectedVideo.topic}
-                </p>
                 <h3 id="video-modal-title" className="modal-title">
                   {selectedVideo.title}
                 </h3>

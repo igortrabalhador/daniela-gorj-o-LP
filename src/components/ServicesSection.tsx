@@ -16,7 +16,6 @@ export const ServicesSection: React.FC = () => {
     >
       <div className="wrap">
         <div className="services-header">
-          <p className="eyebrow">{services.eyebrow}</p>
           <h2 id="atendimentos-heading" className="section-h2">
             {services.heading}
           </h2>

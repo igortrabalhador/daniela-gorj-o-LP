@@ -27,7 +27,6 @@ export const ClosingFooterSection: React.FC<ClosingFooterProps> = ({ footerRef }
         <div className="expanding-card-wrap">
           <div className="expanding-card" data-theme="escuro" data-expanding-card>
             <div className="expanding-card__inner">
-              <p className="eyebrow">{closingCta.eyebrow}</p>
               <h2 id="closing-cta-heading" className="expanding-card__h2">
                 {closingCta.headingLine1}{' '}
                 <span className="expanding-card__h2-accent">{closingCta.headingLine2}</span>
@@ -39,25 +38,8 @@ export const ClosingFooterSection: React.FC<ClosingFooterProps> = ({ footerRef }
         </div>
       </section>
 
-      {/* Duotone Footer (Reference PDF p. 48) */}
+      {/* Footer */}
       <footer className="site-footer" data-theme="escuro">
-        {/* SVG Duotone Color Matrix: shadows -> Borgonha #401C1C, highlights -> Champagne #E3AE8F */}
-        <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
-          <defs>
-            <filter id="dg-duotone-filter" colorInterpolationFilters="sRGB">
-              <feColorMatrix
-                type="matrix"
-                values="
-                  0.64 0 0 0 0.25
-                  0.57 0 0 0 0.11
-                  0.45 0 0 0 0.11
-                  0    0 0 1 0
-                "
-              />
-            </filter>
-          </defs>
-        </svg>
-
         <div className="wrap footer-top">
           <div>
             <div className="footer-brand">
@@ -106,27 +88,14 @@ export const ClosingFooterSection: React.FC<ClosingFooterProps> = ({ footerRef }
 
             <div className="footer-disclaimer">
               <p style={{ margin: 0 }}>{footer.disclaimer}</p>
-              <p className="footer-credit">{footer.photoCredit}</p>
             </div>
           </div>
         </div>
 
-        <div className="footer-duotone-band">
-          <img
-            src={footer.duotoneImage}
-            alt=""
-            width={1400}
-            height={2100}
-            loading="lazy"
-            decoding="async"
-            className="footer-duotone-band__img"
-          />
-          <div className="footer-duotone-band__fade" aria-hidden="true" />
-          <div className="footer-duotone-band__mark">
-            <div className="wrap footer-duotone-band__inner">
-              <span>{doctor.displayName} · Cardiologia Clínica e Preventiva</span>
-              <span>Salvador, BA</span>
-            </div>
+        <div className="footer-bottom">
+          <div className="wrap footer-bottom__inner">
+            <span>{doctor.displayName} · Cardiologia Clínica e Preventiva</span>
+            <span>Salvador, BA</span>
           </div>
         </div>
       </footer>

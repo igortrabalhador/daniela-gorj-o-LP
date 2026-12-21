@@ -9,7 +9,6 @@ export const FaqSection: React.FC = () => {
     <section id="duvidas" className="faq-section" aria-labelledby="duvidas-heading">
       <div className="wrap faq-grid">
         <div className="faq-sticky">
-          <p className="eyebrow">{faq.eyebrow}</p>
           <h2 id="duvidas-heading" className="section-h2">
             {faq.heading}
           </h2>
