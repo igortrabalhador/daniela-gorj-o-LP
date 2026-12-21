@@ -74,12 +74,12 @@ main > section[id] {
 .hero-billboard__stage {
   position: relative;
   width: 100%;
-  max-width: 1440px;
+  max-width: 1480px;
   margin-inline: auto;
-  padding-inline: var(--gutter-x);
+  padding-inline: clamp(16px, 2.5vw, 40px);
   display: grid;
   place-items: center;
-  min-height: clamp(270px, 31vw, 400px);
+  min-height: clamp(320px, 35vw, 468px);
 }
 
 .hero-billboard__backdrop {
@@ -88,7 +88,7 @@ main > section[id] {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(160px, 18.5vw, 276px);
+  gap: clamp(185px, 20.5vw, 310px);
   z-index: 1;
   pointer-events: none;
   user-select: none;
@@ -101,26 +101,24 @@ main > section[id] {
   font-variant-ligatures: none;
   font-feature-settings: 'liga' 0, 'clig' 0, 'dlig' 0;
   font-synthesis: none;
-  font-size: clamp(2.5rem, 8.6vw, 8.2rem);
+  font-size: clamp(2.8rem, 9.2vw, 9.1rem);
   line-height: 0.88;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   text-transform: uppercase;
   white-space: nowrap;
+  color: #5d2627;
 }
 
-.hero-billboard__word--left {
-  color: var(--borgonha);
-}
-
+.hero-billboard__word--left,
 .hero-billboard__word--right {
-  color: var(--carmim);
+  color: #5d2627;
 }
 
 .hero-billboard__media {
   grid-area: 1 / 1;
   position: relative;
   z-index: 2;
-  width: clamp(205px, 21vw, 305px);
+  width: clamp(248px, 25.5vw, 368px);
 }
 
 .hero-billboard__img {
@@ -221,19 +219,19 @@ main > section[id] {
 
 @media (max-width: 960px) {
   .hero-billboard__backdrop {
-    gap: clamp(148px, 23vw, 210px);
+    gap: clamp(168px, 25vw, 236px);
   }
   .hero-billboard__word {
-    font-size: clamp(2.15rem, 6.2vw, 4.5rem);
+    font-size: clamp(2.25rem, 6.4vw, 4.7rem);
   }
   .hero-billboard__media {
-    width: clamp(180px, 25vw, 236px);
+    width: clamp(205px, 28vw, 268px);
   }
 }
 
 @media (max-width: 680px) {
   .hero-section.hero-billboard {
-    padding: 14px 0 36px;
+    padding: 16px 0 38px;
   }
   .hero-billboard__stage {
     display: flex;
@@ -241,6 +239,7 @@ main > section[id] {
     align-items: center;
     min-height: auto;
     padding-inline: 16px;
+    gap: 14px;
   }
   .hero-billboard__backdrop {
     grid-area: auto;
@@ -249,16 +248,16 @@ main > section[id] {
     gap: 2px;
   }
   .hero-billboard__word {
-    font-size: clamp(2.9rem, 14.5vw, 4.3rem);
-    line-height: 0.9;
+    font-size: clamp(3.15rem, 15.6vw, 4.5rem);
+    line-height: 0.92;
   }
   .hero-billboard__media {
     grid-area: auto;
-    width: 215px;
-    margin-top: -34px;
+    width: 266px;
+    margin-top: 0;
   }
   .hero-billboard__body {
-    margin-top: 18px;
+    margin-top: 20px;
   }
   .hero-billboard__h1 {
     font-size: clamp(1.75rem, 7.6vw, 2.25rem);
