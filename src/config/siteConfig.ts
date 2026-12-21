@@ -20,13 +20,16 @@ export interface GoogleReview {
   dateLabel: string;
 }
 
+export type StackCardTheme = 'alabastro' | 'borgonha' | 'champagne' | 'carmim';
+
 export interface ServiceItem {
   id: string;
   number: string;
   title: string;
   description: string;
   detail: string;
-  icon: 'prevencao' | 'cardiologia' | 'consulta' | 'pressao' | 'colesterol' | 'exames';
+  icon: 'prevencao' | 'menopausa' | 'hormonal' | 'pressao' | 'metabolismo' | 'preop';
+  theme: StackCardTheme;
   illustration:
     | 'coracao-circulacao'
     | 'ritmo-arco'
@@ -159,6 +162,7 @@ export const SITE_CONFIG = {
         detail:
           'Mapeamento individualizado de pressão arterial, perfil metabólico, rotina e histórico familiar, pensando na proteção cardiovascular a partir dos 35 anos.',
         icon: 'prevencao',
+        theme: 'alabastro',
         illustration: 'coracao-circulacao',
       },
       {
@@ -169,7 +173,8 @@ export const SITE_CONFIG = {
           'Acompanhamento das mudanças de pressão, colesterol e metabolismo nessa fase.',
         detail:
           'Olhar atento às alterações silenciosas do climatério e da menopausa, ajudando a diferenciar sintomas hormonais de sinais que pedem investigação cardiológica.',
-        icon: 'cardiologia',
+        icon: 'menopausa',
+        theme: 'borgonha',
         illustration: 'ritmo-arco',
       },
       {
@@ -180,7 +185,8 @@ export const SITE_CONFIG = {
           'Olhar cardiológico para ajudar na decisão com o seu ginecologista.',
         detail:
           'Análise do risco cardiovascular global para oferecer segurança clínica na conversa integrada com o acompanhamento ginecológico.',
-        icon: 'consulta',
+        icon: 'hormonal',
+        theme: 'champagne',
         illustration: 'prancheta-checklist',
         pendingConfirmation: true,
       },
@@ -192,6 +198,7 @@ export const SITE_CONFIG = {
         detail:
           'Investigação cuidadosa da hipertensão arterial, ajuste de hábitos e acompanhamento regular sem pressa.',
         icon: 'pressao',
+        theme: 'alabastro',
         illustration: 'vaso-pressao',
       },
       {
@@ -201,7 +208,8 @@ export const SITE_CONFIG = {
         description: 'Controle dos fatores que mais pesam no coração.',
         detail:
           'Acompanhamento integrado de dislipidemia, resistência insulínica e diabetes com foco na prevenção de longo prazo.',
-        icon: 'colesterol',
+        icon: 'metabolismo',
+        theme: 'carmim',
         illustration: 'medidor-pressao',
       },
       {
@@ -211,7 +219,8 @@ export const SITE_CONFIG = {
         description: 'Liberação cardiológica antes de cirurgias.',
         detail:
           'Avaliação clínica estruturada do risco cirúrgico e orientações claras para o seu procedimento.',
-        icon: 'exames',
+        icon: 'preop',
+        theme: 'borgonha',
         illustration: 'caminho-s',
       },
     ] as ServiceItem[],

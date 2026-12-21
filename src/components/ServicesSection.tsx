@@ -1,12 +1,15 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { SITE_CONFIG } from '../config/siteConfig';
-import { BrandIcon, BrandIllustration } from './BrandAssets';
+import { BrandIllustration, ServiceTopicIcon } from './BrandAssets';
 
+/**
+ * Dobra 4 — Atendimentos
+ * Padrão 6. Stacking cards (cards que se empilham) do guia de referências:
+ * Cada atendimento sobe sobre o anterior na rolagem com position: sticky,
+ * enquanto o card anterior encolhe suavemente e escurece para o fundo via GSAP.
+ */
 export const ServicesSection: React.FC = () => {
-  const [activeId, setActiveId] = useState(SITE_CONFIG.services.items[0].id);
   const { services } = SITE_CONFIG;
-  const activeService =
-    services.items.find((item) => item.id === activeId) ?? services.items[0];
 
   return (
     <section
@@ -21,70 +24,50 @@ export const ServicesSection: React.FC = () => {
           </h2>
         </div>
 
-        <div className="services-layout">
-          <ul className="services-list" aria-label="Áreas de atendimento cardiológico">
-            {services.items.map((item) => {
-              const isActive = item.id === activeId;
-              return (
-                <li key={item.id} className="service-item" data-active={isActive}>
-                  <button
-                    type="button"
-                    className="service-trigger"
-                    aria-expanded={isActive}
-                    aria-controls={`service-detail-${item.id}`}
-                    onMouseEnter={() => setActiveId(item.id)}
-                    onFocus={() => setActiveId(item.id)}
-                    onClick={() => setActiveId(item.id)}
-                  >
-                    <span className="service-trigger__num" aria-hidden="true">
-                      {item.number}
-                    </span>
-                    <span className="service-trigger__body">
-                      <span className="service-trigger__title">{item.title}</span>
-                      <span className="service-trigger__summary">{item.description}</span>
-                    </span>
-                    <span className="service-trigger__icon" aria-hidden="true">
-                      <BrandIcon name={item.icon} size={22} />
-                    </span>
-                  </button>
+        <ol className="stack-cards" aria-label="Áreas de atendimento cardiológico">
+          {services.items.map((item, idx) => (
+            <li
+              key={item.id}
+              className="stack-card-slot"
+              style={{ '--stack-index': idx } as React.CSSProperties}
+              data-stack-slot
+            >
+              <article
+                className={`stack-card stack-card--${item.theme}`}
+                data-stack-card
+                data-stack-tilt={idx % 2 === 0 ? 'right' : 'left'}
+              >
+                <div className="stack-card__shade" data-stack-shade aria-hidden="true" />
 
-                  {/* Mobile inline reveal so touch devices get full detail without hover */}
-                  <div
-                    id={`service-detail-${item.id}`}
-                    className="service-mobile-panel"
-                  >
-                    <div className="service-mobile-panel__inner">
-                      <div className="service-mobile-panel__content">
-                        <BrandIllustration
-                          name={item.illustration}
-                          className="service-mobile-panel__art"
-                        />
-                        <p className="service-mobile-panel__text">{item.detail}</p>
-                      </div>
+                <div className="stack-card__top">
+                  <span className="stack-card__icon-badge" aria-hidden="true">
+                    <ServiceTopicIcon name={item.icon} size={28} />
+                  </span>
+                  <span className="stack-card__num" aria-hidden="true">
+                    {item.number}
+                  </span>
+                </div>
+
+                <div className="stack-card__grid">
+                  <div className="stack-card__copy">
+                    <h3 className="stack-card__title">{item.title}</h3>
+                    <p className="stack-card__summary">{item.description}</p>
+                    <p className="stack-card__detail">{item.detail}</p>
+                  </div>
+
+                  <div className="stack-card__visual" aria-hidden="true">
+                    <div className="stack-card__art-frame">
+                      <BrandIllustration
+                        name={item.illustration}
+                        className="stack-card__art"
+                      />
                     </div>
                   </div>
-                </li>
-              );
-            })}
-          </ul>
-
-          {/* Desktop sticky editorial stage */}
-          <aside className="services-stage" aria-live="polite">
-            <div className="services-stage__top">
-              <span className="services-stage__index">{activeService.number}</span>
-              <span className="services-stage__icon-box" aria-hidden="true">
-                <BrandIcon name={activeService.icon} size={22} />
-              </span>
-            </div>
-
-            <div className="services-stage__art" key={activeService.id}>
-              <BrandIllustration name={activeService.illustration} />
-            </div>
-
-            <h3 className="services-stage__title">{activeService.title}</h3>
-            <p className="services-stage__detail">{activeService.detail}</p>
-          </aside>
-        </div>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

@@ -188,6 +188,121 @@ export const BrandIcon: React.FC<{
   </svg>
 );
 
+export type ServiceTopicIconName =
+  | 'prevencao'
+  | 'menopausa'
+  | 'hormonal'
+  | 'pressao'
+  | 'metabolismo'
+  | 'preop';
+
+/**
+ * Cohesive editorial icon set for the 6 cardiology care topics.
+ * Shared 40x40 grid, uniform 1.65px round stroke, and subtle brand accent fill.
+ */
+export const ServiceTopicIcon: React.FC<{
+  name: ServiceTopicIconName;
+  size?: number;
+  className?: string;
+}> = ({ name, size = 28, className }) => (
+  <svg
+    viewBox="0 0 40 40"
+    width={size}
+    height={size}
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.65"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    aria-hidden="true"
+    focusable="false"
+  >
+    {name === 'prevencao' && (
+      <>
+        <path
+          d="M20 7.5L30.5 11.8V19.6C30.5 26.2 26 30.8 20 33C14 30.8 9.5 26.2 9.5 19.6V11.8L20 7.5Z"
+          fill="var(--icon-accent, currentColor)"
+          fillOpacity="0.14"
+        />
+        <path d="M20 24.4S14.8 21.1 14.8 17.6A2.9 2.9 0 0 1 20 15.9A2.9 2.9 0 0 1 25.2 17.6C25.2 21.1 20 24.4 20 24.4Z" />
+      </>
+    )}
+    {name === 'menopausa' && (
+      <>
+        <circle
+          cx="25.5"
+          cy="14.5"
+          r="5.5"
+          fill="var(--icon-accent, currentColor)"
+          fillOpacity="0.18"
+          stroke="none"
+        />
+        <path d="M18.2 28.2S10 23.2 10 17.2A4.4 4.4 0 0 1 18.2 14.9A4.4 4.4 0 0 1 26.4 17.2C26.4 23.2 18.2 28.2 18.2 28.2Z" />
+        <path d="M22.5 31.2A12.2 12.2 0 0 0 31.8 17.5" />
+      </>
+    )}
+    {name === 'hormonal' && (
+      <>
+        <rect
+          x="10.5"
+          y="9"
+          width="19"
+          height="23"
+          rx="2.5"
+          fill="var(--icon-accent, currentColor)"
+          fillOpacity="0.14"
+        />
+        <path d="M16 9V7.5A1.5 1.5 0 0 1 17.5 6H22.5A1.5 1.5 0 0 1 24 7.5V9" />
+        <path d="M15 16.5L17 18.5L20.5 15" />
+        <path d="M23 17H25.5" />
+        <path d="M15 24.5L17 26.5L20.5 23" />
+        <path d="M23 25H25.5" />
+      </>
+    )}
+    {name === 'pressao' && (
+      <>
+        <circle
+          cx="20"
+          cy="21"
+          r="11"
+          fill="var(--icon-accent, currentColor)"
+          fillOpacity="0.14"
+        />
+        <path d="M13.2 26A8.4 8.4 0 1 1 26.8 26" />
+        <path d="M20 21L25.2 15.8" />
+        <circle cx="20" cy="21" r="1.8" fill="currentColor" stroke="none" />
+        <path d="M20 10V12.2M11.6 18.5H13.5M26.5 18.5H28.4" />
+      </>
+    )}
+    {name === 'metabolismo' && (
+      <>
+        <circle
+          cx="20"
+          cy="20"
+          r="11.5"
+          fill="var(--icon-accent, currentColor)"
+          fillOpacity="0.14"
+        />
+        <circle cx="20" cy="20" r="6.8" />
+        <path d="M8.5 20H14.6L17.2 15.5L20.5 24.5L23.2 18.4L24.8 20H31.5" />
+      </>
+    )}
+    {name === 'preop' && (
+      <>
+        <path
+          d="M11 8.5H24.5L29.5 13.5V31.5H11V8.5Z"
+          fill="var(--icon-accent, currentColor)"
+          fillOpacity="0.14"
+        />
+        <path d="M24 8.5V14H29.5" />
+        <path d="M15.5 21.8L18.6 24.9L25 18.5" />
+        <path d="M15.5 14H20" />
+      </>
+    )}
+  </svg>
+);
+
 export type BrandIllustrationName =
   | 'coracao-circulacao'
   | 'vaso-pressao'

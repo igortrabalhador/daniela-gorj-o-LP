@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { SITE_CONFIG } from '../config/siteConfig';
-import { BrandIcon, BrandMonogram } from './BrandAssets';
+import { BrandIcon } from './BrandAssets';
 import { ScheduleCta } from './ScheduleCta';
 
 interface ClosingFooterProps {
@@ -43,11 +43,24 @@ export const ClosingFooterSection: React.FC<ClosingFooterProps> = ({ footerRef }
         <div className="wrap footer-top">
           <div>
             <div className="footer-brand">
-              <BrandMonogram className="footer-brand__mono" />
-              <div>
-                <p className="footer-brand__name">{doctor.displayName}</p>
-                <p className="footer-brand__sub">{doctor.descriptor}</p>
-              </div>
+              <img
+                src="./logos/logo-horizontal-champagne.svg"
+                alt="Dra. Daniela Gorjão · Cardiologia"
+                width={254}
+                height={48}
+                loading="lazy"
+                decoding="async"
+                className="footer-logo-img footer-logo-img--desktop"
+              />
+              <img
+                src="./logos/logo-vertical-champagne.svg"
+                alt="Dra. Daniela Gorjão · Cardiologia"
+                width={178}
+                height={96}
+                loading="lazy"
+                decoding="async"
+                className="footer-logo-img footer-logo-img--mobile"
+              />
             </div>
 
             <div className="footer-responsible">

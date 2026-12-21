@@ -115,7 +115,42 @@ export const App: React.FC = () => {
           );
         }
 
-        // 4. About Section: Media Scale (subtle independent container & image scale)
+        // 4. Services Section: Stacking Cards (cards que se empilham)
+        // Previous card gently scales down and dims as the next card rises over it
+        const stackSlots = gsap.utils.toArray<HTMLElement>('[data-stack-slot]');
+        stackSlots.forEach((slot, idx) => {
+          const nextSlot = stackSlots[idx + 1];
+          if (!nextSlot) return;
+          const card = slot.querySelector<HTMLElement>('[data-stack-card]');
+          const shade = slot.querySelector<HTMLElement>('[data-stack-shade]');
+          if (!card) return;
+
+          gsap.to(card, {
+            scale: 0.94,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: nextSlot,
+              start: 'top 86%',
+              end: 'top 22%',
+              scrub: 0.4,
+            },
+          });
+
+          if (shade) {
+            gsap.to(shade, {
+              opacity: 0.16,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: nextSlot,
+                start: 'top 86%',
+                end: 'top 22%',
+                scrub: 0.4,
+              },
+            });
+          }
+        });
+
+        // 5. About Section: Media Scale (subtle independent container & image scale)
         gsap.fromTo(
           '[data-media-scale-frame]',
           { clipPath: 'inset(6% 4% 6% 4%)' },

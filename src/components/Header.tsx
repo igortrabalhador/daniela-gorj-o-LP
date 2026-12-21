@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { SITE_CONFIG } from '../config/siteConfig';
-import { BrandMonogram } from './BrandAssets';
 import { ScheduleCta } from './ScheduleCta';
 
 export const Header: React.FC = () => {
@@ -17,11 +16,14 @@ export const Header: React.FC = () => {
     <header className={`site-header ${scrolled ? 'site-header--scrolled' : ''}`}>
       <div className="wrap site-header__inner">
         <a href="#topo" className="brand-lockup" aria-label="Dra. Daniela Gorjão, início da página">
-          <BrandMonogram className="brand-lockup__mono" />
-          <span className="brand-lockup__text">
-            <span className="brand-lockup__name">{SITE_CONFIG.doctor.displayName}</span>
-            <span className="brand-lockup__role">Cardiologista</span>
-          </span>
+          <img
+            src="./logos/logo-horizontal-borgonha.svg"
+            alt="Dra. Daniela Gorjão · Cardiologia"
+            width={206}
+            height={39}
+            decoding="async"
+            className="brand-logo-img"
+          />
         </a>
 
         <nav aria-label="Ação principal">
