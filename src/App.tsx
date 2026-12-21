@@ -83,9 +83,28 @@ export const App: React.FC = () => {
           clearProps: 'transform,opacity',
         });
 
-        // 2. Parallax Hero (gentle vertical drift on arch cutout)
+        // 2. Parallax Hero (opposing subtle depth between billboard name & portrait)
+        gsap.from('[data-billboard-text]', {
+          opacity: 0,
+          scale: 0.96,
+          duration: 0.85,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+
+        gsap.to('[data-billboard-text]', {
+          yPercent: -10,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#topo',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.6,
+          },
+        });
+
         gsap.to('[data-hero-parallax]', {
-          yPercent: 4,
+          yPercent: 5,
           ease: 'none',
           scrollTrigger: {
             trigger: '#topo',
