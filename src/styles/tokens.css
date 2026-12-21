@@ -1,0 +1,310 @@
+/* ==========================================================================
+   Dra. Daniela Gorjão — Official Design System Tokens & Base Typography
+   Palette (official proportions):
+   Linho #F4ECE5 (38%) · Borgonha #401C1C (26%) · Carmim #7F3738 (16%)
+   Champagne #E3AE8F (12%) · Alabastro #F9F9F9 (8%) · Apoio #6C4F4B
+   Fonts loaded via relative ./fonts/ @font-face in index.html
+   ========================================================================== */
+
+:root {
+  /* Core official palette */
+  --linho: #f4ece5;
+  --borgonha: #401c1c;
+  --carmim: #7f3738;
+  --champagne: #e3ae8f;
+  --alabastro: #f9f9f9;
+  --texto-secundario: #6c4f4b;
+
+  /* Structural hairlines & subtle overlays */
+  --linha-claro: rgba(127, 55, 56, 0.24);
+  --linha-claro-forte: rgba(127, 55, 56, 0.45);
+  --linha-escuro: rgba(227, 174, 143, 0.34);
+  --linha-escuro-forte: rgba(227, 174, 143, 0.6);
+  --curvas-claro: rgba(127, 55, 56, 0.065);
+  --curvas-escuro: rgba(227, 174, 143, 0.085);
+
+  /* Contextual default (light / Linho) */
+  --ctx-fundo: var(--linho);
+  --ctx-texto: var(--borgonha);
+  --ctx-apoio: var(--texto-secundario);
+  --ctx-enfase: var(--carmim);
+  --cor-ilustracao-1: var(--carmim);
+  --cor-ilustracao-2: var(--champagne);
+  --cor-ilustracao-3: var(--borgonha);
+
+  /* Typography */
+  --font-display: 'Branch', Georgia, serif;
+  --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Motion tokens (Emil Kowalski strong curves) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Layout metrics */
+  --wrap-max: 1220px;
+  --gutter-x: clamp(20px, 4.5vw, 56px);
+  --header-h: 72px;
+  --mobile-bar-h: 76px;
+}
+
+/* Base reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--linho);
+  color: var(--borgonha);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.62;
+  letter-spacing: -0.02em;
+  color: var(--borgonha);
+  background-color: var(--linho);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+a[href],
+button:not(:disabled),
+summary {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Keyboard accessibility (antislop R-32) */
+:focus-visible {
+  outline: 2px solid var(--carmim);
+  outline-offset: 3px;
+}
+
+[data-theme='escuro'] :focus-visible {
+  outline-color: var(--champagne);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  padding: 12px 20px;
+  background: var(--borgonha);
+  color: var(--linho);
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 999px;
+  transition: transform 200ms var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Branch strict rules: no italic, no synthetic bold, no ligatures */
+.font-branch {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: normal;
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'clig' 0, 'dlig' 0;
+  font-synthesis: none;
+}
+
+/* Page wrapper: overflow-x clip keeps sticky intact while blocking sideways scroll */
+.page-shell {
+  position: relative;
+  overflow-x: clip;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter-x);
+}
+
+/* Editorial Eyebrow Label */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--carmim);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+[data-theme='escuro'] .eyebrow {
+  color: var(--champagne);
+}
+
+/* Section Heading Scale */
+.section-h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: normal;
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'clig' 0, 'dlig' 0;
+  font-synthesis: none;
+  font-size: clamp(2.15rem, 4.1vw, 3.55rem);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--borgonha);
+  text-wrap: balance;
+}
+
+[data-theme='escuro'] .section-h2 {
+  color: var(--linho);
+}
+
+.section-lead {
+  margin: 22px 0 0;
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+  font-weight: 300;
+  line-height: 1.65;
+  letter-spacing: -0.025em;
+  color: var(--texto-secundario);
+  max-width: 58ch;
+}
+
+[data-theme='escuro'] .section-lead {
+  color: var(--linho);
+  font-weight: 400;
+  opacity: 0.92;
+}
+
+/* Primary CTA Button — Action única: "Agendar consulta" (height >= 48px) */
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 14px 30px;
+  border: 1.5px solid var(--borgonha);
+  border-radius: 999px;
+  background-color: var(--borgonha);
+  color: var(--linho);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out),
+    color 220ms var(--ease-out), transform 160ms var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cta-btn__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform 220ms var(--ease-out);
+}
+
+.cta-btn:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta-btn:hover {
+    background-color: var(--carmim);
+    border-color: var(--carmim);
+    color: var(--alabastro);
+  }
+}
+
+.cta-btn--light {
+  background-color: var(--champagne);
+  border-color: var(--champagne);
+  color: var(--borgonha);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta-btn--light:hover {
+    background-color: var(--linho);
+    border-color: var(--linho);
+    color: var(--borgonha);
+  }
+}
+
+.cta-btn--outline-dark {
+  background-color: transparent;
+  border-color: var(--champagne);
+  color: var(--linho);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta-btn--outline-dark:hover {
+    background-color: var(--champagne);
+    border-color: var(--champagne);
+    color: var(--borgonha);
+  }
+}
+
+.cta-btn--compact {
+  min-height: 44px;
+  padding: 10px 22px;
+  font-size: 14px;
+}
+
+/* Reduced motion global safeguard */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,1888 @@
+/* ==========================================================================
+   Dra. Daniela Gorjão LP — Section Styles & Editorial Craft
+   Every section uses a distinct composition calibrated to its content.
+   ========================================================================== */
+
+/* ---------- Header (Compact, single focus) ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: var(--header-h);
+  background-color: rgba(244, 236, 229, 0.94);
+  border-bottom: 1px solid transparent;
+  transition: border-color 240ms var(--ease-out), background-color 240ms var(--ease-out);
+}
+
+.site-header--scrolled {
+  background-color: rgba(244, 236, 229, 0.98);
+  border-bottom-color: var(--linha-claro);
+}
+
+.site-header__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.brand-lockup__mono {
+  width: 40px;
+  height: 30px;
+  color: var(--borgonha);
+  flex-shrink: 0;
+}
+
+.brand-lockup__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand-lockup__name {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--borgonha);
+}
+
+.brand-lockup__role {
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--carmim);
+}
+
+@media (max-width: 480px) {
+  .site-header {
+    height: 64px;
+  }
+  .brand-lockup {
+    gap: 9px;
+  }
+  .brand-lockup__mono {
+    width: 30px;
+    height: 23px;
+  }
+  .brand-lockup__name {
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .brand-lockup__role {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+}
+
+main > section[id] {
+  scroll-margin-top: calc(var(--header-h) + 12px);
+}
+
+/* ---------- Dobra 1: Hero (Parallax hero + Mask rise + Magnetic CTA) ---------- */
+.hero-section {
+  position: relative;
+  background-color: var(--linho);
+  padding: clamp(28px, 4.5vw, 56px) 0 clamp(44px, 6vw, 72px);
+  overflow: clip;
+}
+
+@media (min-width: 961px) {
+  .hero-section {
+    min-height: calc(100dvh - var(--header-h));
+    display: flex;
+    align-items: center;
+  }
+}
+
+.hero-curves {
+  position: absolute;
+  top: -120px;
+  right: -140px;
+  width: clamp(420px, 52vw, 760px);
+  color: var(--curvas-claro);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 76px);
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-eyebrow {
+  margin: 0 0 18px;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--carmim);
+}
+
+.hero-h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: normal;
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'clig' 0, 'dlig' 0;
+  font-synthesis: none;
+  font-size: clamp(2.75rem, 6.2vw, 5.15rem);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  color: var(--borgonha);
+}
+
+.hero-h1__mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.hero-h1__line {
+  display: block;
+}
+
+.hero-h1__accent {
+  color: var(--carmim);
+}
+
+.hero-subtitle {
+  margin: 24px 0 0;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  font-weight: 300;
+  line-height: 1.65;
+  letter-spacing: -0.025em;
+  color: var(--texto-secundario);
+  max-width: 50ch;
+}
+
+.hero-actions {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-trust {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--linha-claro);
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+.hero-trust__item {
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--borgonha);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-trust__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--carmim);
+  flex-shrink: 0;
+}
+
+/* Hero portrait frame */
+.hero-media {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  justify-self: end;
+}
+
+.hero-portrait-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.6;
+  overflow: hidden;
+  background-color: var(--alabastro);
+  border: 1px solid var(--linha-claro);
+}
+
+.hero-portrait-img {
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  object-position: center 18%;
+  transform: translateY(-4%);
+}
+
+/* Official Circular Seal — "Texto em círculo" */
+.hero-seal {
+  position: absolute;
+  left: -46px;
+  bottom: -36px;
+  width: 132px;
+  height: 132px;
+  padding: 6px;
+  border-radius: 50%;
+  background-color: var(--linho);
+  border: 1px solid var(--linha-claro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.hero-seal__svg {
+  width: 100%;
+  height: 100%;
+  --seal-text: var(--carmim);
+  --seal-mono: var(--borgonha);
+  animation: dg-spin-slow 38s linear infinite;
+}
+
+.hero-seal[data-paused='true'] .hero-seal__svg {
+  animation-play-state: paused;
+}
+
+.hero-seal__btn {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 50%;
+  padding: 0;
+}
+
+@keyframes dg-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .hero-media {
+    order: -1;
+    max-width: 420px;
+    justify-self: start;
+  }
+  .hero-portrait-frame {
+    aspect-ratio: 4 / 3.9;
+  }
+  .hero-seal {
+    left: auto;
+    right: -12px;
+    bottom: -24px;
+    width: 104px;
+    height: 104px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-section {
+    padding: 12px 0 36px;
+  }
+  .hero-grid {
+    gap: 20px;
+  }
+  .hero-media {
+    max-width: 100%;
+  }
+  .hero-portrait-frame {
+    aspect-ratio: 4 / 3.15;
+    max-height: 280px;
+  }
+  .hero-eyebrow {
+    margin-bottom: 10px;
+    font-size: 10.5px;
+  }
+  .hero-h1 {
+    font-size: clamp(2.25rem, 9.2vw, 2.85rem);
+  }
+  .hero-subtitle {
+    margin-top: 14px;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+  .hero-actions {
+    margin-top: 20px;
+    width: 100%;
+  }
+  .hero-seal {
+    display: none;
+  }
+  .hero-actions .cta-btn {
+    width: 100%;
+  }
+  .hero-trust {
+    margin-top: 22px;
+    padding-top: 16px;
+    gap: 8px 14px;
+  }
+  .hero-trust__item {
+    font-size: 11px;
+  }
+}
+
+/* ---------- Dobra 2: Identificação (Alabastro, editorial split + interactive signals) ---------- */
+.identification-section {
+  background-color: var(--alabastro);
+  padding: clamp(72px, 9vw, 128px) 0;
+  border-top: 1px solid var(--linha-claro);
+}
+
+.identification-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(36px, 6vw, 88px);
+  align-items: start;
+}
+
+.identification-sticky {
+  position: sticky;
+  top: calc(var(--header-h) + 32px);
+}
+
+.identification-h2__upper {
+  display: block;
+  text-transform: uppercase;
+  font-size: 0.9em;
+  letter-spacing: 0.02em;
+}
+
+.identification-h2__lower {
+  display: block;
+  color: var(--carmim);
+}
+
+.identification-cta {
+  margin-top: 32px;
+}
+
+.signals-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--linha-claro);
+}
+
+.signal-item {
+  border-bottom: 1px solid var(--linha-claro);
+}
+
+.signal-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 18px;
+  padding: clamp(20px, 2.5vw, 28px) 12px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  position: relative;
+  transition: background-color 240ms var(--ease-out);
+}
+
+.signal-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background-color: var(--carmim);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 260ms var(--ease-out);
+}
+
+.signal-row[data-active='true'] {
+  background-color: var(--linho);
+}
+
+.signal-row[data-active='true']::before {
+  transform: scaleY(1);
+}
+
+.signal-row__num {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1;
+  color: var(--carmim);
+  opacity: 0.6;
+  transition: opacity 220ms var(--ease-out);
+}
+
+.signal-row[data-active='true'] .signal-row__num {
+  opacity: 1;
+}
+
+.signal-row__text {
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--borgonha);
+  transition: transform 240ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .signal-row:hover {
+    background-color: rgba(244, 236, 229, 0.72);
+  }
+  .signal-row:hover::before {
+    transform: scaleY(1);
+  }
+  .signal-row:hover .signal-row__text {
+    transform: translateX(4px);
+  }
+}
+
+.signal-row__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--carmim);
+  background-color: transparent;
+  justify-self: end;
+  transition: background-color 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+.signal-row[data-active='true'] .signal-row__dot {
+  background-color: var(--carmim);
+  transform: scale(1.15);
+}
+
+@media (max-width: 900px) {
+  .identification-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .identification-sticky {
+    position: static;
+  }
+  .identification-cta .cta-btn {
+    width: 100%;
+  }
+}
+
+/* ---------- Dobra 3: Menopausa e coração (Borgonha escuro + Scroll Reveal) ---------- */
+.menopause-section {
+  position: relative;
+  background-color: var(--borgonha);
+  color: var(--linho);
+  padding: clamp(80px, 10vw, 144px) 0;
+  overflow: clip;
+}
+
+.menopause-curves {
+  position: absolute;
+  left: -160px;
+  bottom: -140px;
+  width: clamp(380px, 46vw, 660px);
+  color: var(--curvas-escuro);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.menopause-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: clamp(36px, 6vw, 84px);
+  align-items: center;
+}
+
+.menopause-h2__upper {
+  display: block;
+  text-transform: uppercase;
+  color: var(--champagne);
+  letter-spacing: 0.02em;
+}
+
+.menopause-divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--linha-escuro);
+  margin: clamp(28px, 4vw, 44px) 0;
+}
+
+.menopause-quote {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(1.35rem, 2.35vw, 2.05rem);
+  font-weight: 300;
+  line-height: 1.38;
+  letter-spacing: -0.025em;
+  color: var(--champagne);
+}
+
+.menopause-quote__word {
+  display: inline-block;
+  margin-right: 0.27em;
+  transition: opacity 180ms linear;
+}
+
+.menopause-quote-attr {
+  margin: 22px 0 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--linho);
+  opacity: 0.82;
+}
+
+.menopause-media {
+  position: relative;
+  max-width: 440px;
+  width: 100%;
+  justify-self: end;
+}
+
+.menopause-media__frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--linha-escuro);
+}
+
+.menopause-media__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.menopause-media__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(64, 28, 28, 0) 52%, rgba(64, 28, 28, 0.42) 100%);
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .menopause-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .menopause-media {
+    max-width: 380px;
+    justify-self: start;
+  }
+}
+
+/* ---------- Dobra 4: Atendimentos (Interactive List + Official Brand Illustration Stage) ---------- */
+.services-section {
+  background-color: var(--linho);
+  padding: clamp(76px, 9.5vw, 132px) 0;
+}
+
+.services-header {
+  max-width: 720px;
+  margin-bottom: clamp(36px, 5vw, 60px);
+}
+
+.services-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: clamp(32px, 5vw, 68px);
+  align-items: start;
+}
+
+.services-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--linha-claro-forte);
+}
+
+.service-item {
+  border-bottom: 1px solid var(--linha-claro);
+}
+
+.service-trigger {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 18px;
+  padding: 24px 8px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  transition: color 220ms var(--ease-out);
+}
+
+.service-trigger__num {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1;
+  color: var(--carmim);
+  opacity: 0.55;
+  transition: opacity 220ms var(--ease-out);
+}
+
+.service-trigger__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 240ms var(--ease-out);
+}
+
+.service-trigger__title {
+  font-family: var(--font-body);
+  font-size: clamp(1.0625rem, 1.45vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--borgonha);
+}
+
+.service-trigger__summary {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--texto-secundario);
+}
+
+.service-trigger__icon {
+  color: var(--carmim);
+  opacity: 0.5;
+  justify-self: end;
+  transition: transform 240ms var(--ease-out), opacity 240ms var(--ease-out);
+}
+
+.service-item[data-active='true'] .service-trigger__num,
+.service-item[data-active='true'] .service-trigger__icon {
+  opacity: 1;
+}
+
+.service-item[data-active='true'] .service-trigger__title {
+  color: var(--carmim);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-trigger:hover .service-trigger__body,
+  .service-item[data-active='true'] .service-trigger__body {
+    transform: translateX(8px);
+  }
+  .service-trigger:hover .service-trigger__icon,
+  .service-item[data-active='true'] .service-trigger__icon {
+    opacity: 1;
+    transform: translateX(3px);
+  }
+}
+
+/* Mobile inline expansion (only visible below 960px) */
+.service-mobile-panel {
+  display: none;
+}
+
+/* Desktop sticky visual stage */
+.services-stage {
+  position: sticky;
+  top: calc(var(--header-h) + 28px);
+  background-color: var(--alabastro);
+  border: 1px solid var(--linha-claro);
+  padding: clamp(28px, 3.4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.services-stage__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--linha-claro);
+}
+
+.services-stage__index {
+  font-family: var(--font-display);
+  font-size: 38px;
+  line-height: 1;
+  color: var(--carmim);
+}
+
+.services-stage__icon-box {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--linha-claro);
+  color: var(--carmim);
+  background-color: var(--linho);
+}
+
+.services-stage__art {
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 1 / 1;
+  margin: 4px auto;
+}
+
+.services-stage__title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--borgonha);
+}
+
+.services-stage__detail {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 300;
+  line-height: 1.62;
+  color: var(--texto-secundario);
+}
+
+@media (max-width: 960px) {
+  .services-layout {
+    grid-template-columns: 1fr;
+  }
+  .services-stage {
+    display: none;
+  }
+  .service-mobile-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 260ms var(--ease-out);
+  }
+  .service-item[data-active='true'] .service-mobile-panel {
+    grid-template-rows: 1fr;
+  }
+  .service-mobile-panel__inner {
+    overflow: hidden;
+  }
+  .service-mobile-panel__content {
+    margin: 0 0 22px 62px;
+    padding: 18px 20px;
+    background-color: var(--alabastro);
+    border-left: 2px solid var(--carmim);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .service-mobile-panel__art {
+    width: 112px;
+    height: 112px;
+  }
+  .service-mobile-panel__text {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--texto-secundario);
+  }
+}
+
+@media (max-width: 520px) {
+  .service-trigger {
+    grid-template-columns: 34px minmax(0, 1fr) 24px;
+    gap: 12px;
+    padding: 20px 2px;
+  }
+  .service-mobile-panel__content {
+    margin-left: 0;
+  }
+}
+
+/* ---------- Dobra 5: Sobre a doutora (Media scale + Number count-up) ---------- */
+.about-section {
+  background-color: var(--alabastro);
+  padding: clamp(76px, 9.5vw, 132px) 0;
+  border-top: 1px solid var(--linha-claro);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(36px, 6vw, 84px);
+  align-items: center;
+}
+
+.about-media-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+}
+
+.about-media-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--linho);
+  border: 1px solid var(--linha-claro);
+}
+
+.about-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+}
+
+.about-stat-bar {
+  margin-top: 28px;
+  padding: 22px 0;
+  border-top: 1px solid var(--linha-claro);
+  border-bottom: 1px solid var(--linha-claro);
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+
+.about-stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 5.5vw, 4.8rem);
+  line-height: 0.9;
+  color: var(--carmim);
+  font-variant-numeric: tabular-nums;
+}
+
+.about-stat-label {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--borgonha);
+  max-width: 30ch;
+}
+
+.about-credentials {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.about-credential-row {
+  display: grid;
+  grid-template-columns: 165px minmax(0, 1fr);
+  gap: 12px;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.about-credential-row__label {
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 11.5px;
+  color: var(--carmim);
+  padding-top: 2px;
+}
+
+.about-credential-row__value {
+  color: var(--borgonha);
+  font-weight: 400;
+}
+
+.doctor-plaque {
+  margin-top: 30px;
+  padding: 20px 24px;
+  background-color: var(--linho);
+  border-left: 3px solid var(--borgonha);
+}
+
+.doctor-plaque__name {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--borgonha);
+  letter-spacing: -0.01em;
+}
+
+.doctor-plaque__crm {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-secundario);
+}
+
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .about-media-wrap {
+    max-width: 420px;
+  }
+  .about-credential-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+/* ---------- Dobra 6: Como é a consulta (Sticky List + Spotlight progression) ---------- */
+.consultation-section {
+  background-color: var(--linho);
+  padding: clamp(76px, 9.5vw, 132px) 0;
+  border-top: 1px solid var(--linha-claro);
+}
+
+.consultation-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(36px, 6vw, 84px);
+  align-items: start;
+}
+
+.consultation-sticky {
+  position: sticky;
+  top: calc(var(--header-h) + 28px);
+}
+
+.consultation-photo {
+  margin-top: 28px;
+  aspect-ratio: 4 / 3.4;
+  overflow: hidden;
+  border: 1px solid var(--linha-claro);
+  background-color: var(--alabastro);
+}
+
+.consultation-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.consultation-note {
+  margin: 18px 0 0;
+  font-size: 14.5px;
+  font-weight: 400;
+  color: var(--texto-secundario);
+}
+
+.consultation-cta {
+  margin-top: 26px;
+}
+
+.steps-rail {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 28px;
+  border-left: 1px solid var(--linha-claro-forte);
+  display: grid;
+  gap: 24px;
+}
+
+.step-card {
+  position: relative;
+  padding: clamp(24px, 3vw, 34px);
+  background-color: var(--alabastro);
+  border: 1px solid var(--linha-claro);
+  opacity: 0.62;
+  transition: opacity 280ms var(--ease-out), border-color 280ms var(--ease-out),
+    transform 280ms var(--ease-out);
+}
+
+.step-card::before {
+  content: '';
+  position: absolute;
+  left: -35px;
+  top: 34px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: var(--linho);
+  border: 2px solid var(--carmim);
+  transition: background-color 240ms var(--ease-out), transform 240ms var(--ease-out);
+}
+
+.step-card[data-active='true'] {
+  opacity: 1;
+  border-color: var(--carmim);
+}
+
+.step-card[data-active='true']::before {
+  background-color: var(--carmim);
+  transform: scale(1.22);
+}
+
+.step-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.step-card__num {
+  font-family: var(--font-display);
+  font-size: 42px;
+  line-height: 0.9;
+  color: var(--carmim);
+}
+
+.step-card__art {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.step-card__title {
+  margin: 14px 0 8px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--borgonha);
+}
+
+.step-card__desc {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--texto-secundario);
+}
+
+@media (max-width: 900px) {
+  .consultation-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .consultation-sticky {
+    position: static;
+  }
+  .consultation-cta .cta-btn {
+    width: 100%;
+  }
+  .steps-rail {
+    padding-left: 20px;
+  }
+  .step-card {
+    opacity: 1;
+  }
+  .step-card::before {
+    left: -26px;
+  }
+}
+
+/* ---------- Dobra 7: Prova social & Conteúdo educativo ---------- */
+.social-section {
+  background-color: var(--alabastro);
+  padding: clamp(76px, 9.5vw, 132px) 0;
+  border-top: 1px solid var(--linha-claro);
+}
+
+.social-grid {
+  margin-top: clamp(32px, 4.5vw, 52px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 4.5vw, 56px);
+  align-items: stretch;
+}
+
+.google-card {
+  background-color: var(--linho);
+  border: 1px solid var(--linha-claro);
+  padding: clamp(28px, 3.6vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.google-card__score-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--linha-claro);
+}
+
+.google-card__rating {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 5vw, 4.4rem);
+  line-height: 0.9;
+  color: var(--borgonha);
+}
+
+.google-card__stars {
+  display: inline-flex;
+  gap: 4px;
+  color: var(--carmim);
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.google-card__label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--carmim);
+}
+
+.google-card__text {
+  margin: 12px 0 0;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--borgonha);
+}
+
+.google-review-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.google-review-dots {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.google-review-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--carmim);
+  background: transparent;
+}
+
+.google-review-dot[aria-selected='true'] {
+  background-color: var(--carmim);
+}
+
+.editorial-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--borgonha);
+  border-bottom: 1px solid var(--carmim);
+  width: fit-content;
+  transition: color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .editorial-link:hover {
+    color: var(--carmim);
+  }
+}
+
+.insta-block__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.insta-block__label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--carmim);
+}
+
+.insta-videos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.video-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--linha-claro);
+  background-color: var(--borgonha);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  text-align: left;
+}
+
+.video-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  transition: transform 420ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .video-card:hover .video-card__img {
+    transform: scale(1.03);
+  }
+}
+
+.video-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(64, 28, 28, 0.04) 35%,
+    rgba(64, 28, 28, 0.72) 72%,
+    rgba(64, 28, 28, 0.92) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  gap: 8px;
+}
+
+.video-card__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -65%);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: rgba(244, 236, 229, 0.92);
+  color: var(--borgonha);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--champagne);
+  transition: transform 240ms var(--ease-out), background-color 240ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .video-card:hover .video-card__play {
+    transform: translate(-50%, -65%) scale(1.07);
+    background-color: var(--champagne);
+  }
+}
+
+.video-card__topic {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+.video-card__title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--linho);
+}
+
+@media (max-width: 900px) {
+  .social-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .insta-videos-grid {
+    grid-template-columns: 1fr;
+  }
+  .video-card {
+    aspect-ratio: 4 / 4.2;
+  }
+}
+
+/* ---------- Dobra 8: Perguntas frequentes (Swiss-Editorial Accordion) ---------- */
+.faq-section {
+  background-color: var(--linho);
+  padding: clamp(76px, 9.5vw, 132px) 0;
+  border-top: 1px solid var(--linha-claro);
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(32px, 5vw, 76px);
+  align-items: start;
+}
+
+.faq-sticky {
+  position: sticky;
+  top: calc(var(--header-h) + 28px);
+}
+
+.faq-list {
+  border-top: 1px solid var(--linha-claro-forte);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--linha-claro);
+}
+
+.faq-trigger {
+  width: 100%;
+  min-height: 60px;
+  padding: 22px 4px;
+  background: transparent;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  text-align: left;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--borgonha);
+  transition: color 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .faq-trigger:hover {
+    color: var(--carmim);
+  }
+}
+
+.faq-trigger__plus {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.faq-trigger__plus::before,
+.faq-trigger__plus::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--carmim);
+  transition: transform 240ms var(--ease-out), opacity 240ms var(--ease-out);
+}
+
+.faq-trigger__plus::after {
+  transform: rotate(90deg);
+}
+
+.faq-trigger[aria-expanded='true'] .faq-trigger__plus::after {
+  transform: rotate(0deg);
+  opacity: 0;
+}
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms var(--ease-out);
+}
+
+.faq-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel__inner {
+  overflow: hidden;
+}
+
+.faq-panel__text {
+  margin: 0;
+  padding: 0 28px 24px 4px;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--texto-secundario);
+  max-width: 62ch;
+}
+
+@media (max-width: 900px) {
+  .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .faq-sticky {
+    position: static;
+  }
+}
+
+/* ---------- Dobra 9: Localização (Calm logistics, no extra hard sell) ---------- */
+.location-section {
+  background-color: var(--alabastro);
+  padding: clamp(72px, 9vw, 120px) 0;
+  border-top: 1px solid var(--linha-claro);
+}
+
+.location-grid {
+  margin-top: clamp(32px, 4vw, 48px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: stretch;
+}
+
+.location-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.location-rows {
+  border-top: 1px solid var(--linha-claro);
+}
+
+.location-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 16px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--linha-claro);
+}
+
+.location-row__icon {
+  color: var(--carmim);
+  margin-top: 2px;
+}
+
+.location-row__label {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--carmim);
+}
+
+.location-row__value {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--borgonha);
+}
+
+.location-map-frame {
+  width: 100%;
+  min-height: 320px;
+  aspect-ratio: 16 / 11;
+  border: 1px solid var(--linha-claro);
+  background-color: var(--linho);
+  overflow: hidden;
+}
+
+.location-map-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: sepia(16%) saturate(85%) contrast(96%);
+}
+
+@media (max-width: 900px) {
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Dobra 10: Expanding Card CTA + Duotone Footer ---------- */
+.closing-band {
+  background-color: var(--alabastro);
+  padding: clamp(24px, 4vw, 56px) 0 0;
+}
+
+.expanding-card-wrap {
+  width: 100%;
+  margin-inline: auto;
+}
+
+.expanding-card {
+  position: relative;
+  background-color: var(--borgonha);
+  color: var(--linho);
+  padding: clamp(56px, 8vw, 108px) var(--gutter-x);
+  overflow: clip;
+  transform-origin: center top;
+}
+
+.expanding-card__inner {
+  max-width: 820px;
+  margin-inline: auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.expanding-card__h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: normal;
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'clig' 0, 'dlig' 0;
+  font-synthesis: none;
+  font-size: clamp(2.25rem, 4.8vw, 4rem);
+  line-height: 1.04;
+  color: var(--linho);
+}
+
+.expanding-card__h2-accent {
+  color: var(--champagne);
+}
+
+.expanding-card__body {
+  margin: 20px 0 32px;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  font-weight: 300;
+  line-height: 1.62;
+  color: var(--linho);
+  opacity: 0.92;
+  max-width: 52ch;
+}
+
+/* Footer with Duotone base treatment (Reference PDF p. 48) */
+.site-footer {
+  background-color: var(--borgonha);
+  color: var(--linho);
+  border-top: 1px solid var(--linha-escuro);
+}
+
+.footer-top {
+  padding: clamp(52px, 6.5vw, 84px) 0 clamp(40px, 5vw, 60px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(32px, 5vw, 68px);
+  align-items: start;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-brand__mono {
+  width: 48px;
+  height: 36px;
+  color: var(--champagne);
+  flex-shrink: 0;
+}
+
+.footer-brand__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--linho);
+  font-variant-ligatures: none;
+}
+
+.footer-brand__sub {
+  margin: 4px 0 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+.footer-responsible {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--linha-escuro);
+}
+
+.footer-responsible__label {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+.footer-responsible__value {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--linho);
+}
+
+.footer-links-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 0;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--linho);
+  background: transparent;
+  border: 0;
+  text-align: left;
+  transition: color 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-link:hover {
+    color: var(--champagne);
+  }
+}
+
+.footer-disclaimer {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--linha-escuro);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--champagne);
+  opacity: 0.9;
+}
+
+.footer-credit {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--linho);
+  opacity: 0.68;
+}
+
+/* Duotone visual base band (Borgonha #401C1C + Champagne #E3AE8F) */
+.footer-duotone-band {
+  position: relative;
+  width: 100%;
+  height: clamp(180px, 24vw, 310px);
+  overflow: hidden;
+  background-color: var(--borgonha);
+}
+
+.footer-duotone-band__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  filter: url(#dg-duotone-filter) contrast(1.06);
+  opacity: 0.88;
+}
+
+.footer-duotone-band__fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    var(--borgonha) 0%,
+    rgba(64, 28, 28, 0.25) 36%,
+    rgba(64, 28, 28, 0.52) 100%
+  );
+  pointer-events: none;
+}
+
+.footer-duotone-band__mark {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+}
+
+.footer-duotone-band__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--linho);
+}
+
+@media (max-width: 820px) {
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* ---------- Mobile Fixed Bottom CTA Bar (Dobra 2 to Dobra 9) ---------- */
+.mobile-sticky-bar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .site-footer {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .mobile-sticky-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    display: block;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    background-color: rgba(244, 236, 229, 0.96);
+    border-top: 1px solid var(--linha-claro);
+    transform: translateY(110%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 280ms var(--ease-out), opacity 240ms var(--ease-out);
+  }
+  .mobile-sticky-bar[data-visible='true'] {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .mobile-sticky-bar .cta-btn {
+    width: 100%;
+    min-height: 50px;
+  }
+}
+
+/* ---------- Accessible Modals (LGPD + Instagram Video Preview) ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background-color: rgba(64, 28, 28, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 560px;
+  max-height: 86dvh;
+  overflow-y: auto;
+  background-color: var(--alabastro);
+  color: var(--borgonha);
+  border: 1px solid var(--linha-claro);
+  padding: clamp(24px, 4vw, 36px);
+  position: relative;
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--linha-claro);
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--borgonha);
+  font-variant-ligatures: none;
+}
+
+.modal-close {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--linha-claro);
+  background: transparent;
+  color: var(--borgonha);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 22px;
+  line-height: 1;
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .modal-close:hover {
+    background-color: var(--borgonha);
+    color: var(--linho);
+  }
+}
+
+.modal-body {
+  margin-top: 18px;
+  font-size: 15.5px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--texto-secundario);
+}
+
+.modal-body p {
+  margin: 0 0 14px;
+}
+
+.modal-body strong {
+  font-weight: 500;
+  color: var(--borgonha);
+}
+
+.modal-video-poster {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 1px solid var(--linha-claro);
+  margin-bottom: 18px;
+}
