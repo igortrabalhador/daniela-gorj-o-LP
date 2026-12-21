@@ -197,107 +197,125 @@ export type ServiceTopicIconName =
   | 'preop';
 
 /**
- * Cohesive editorial icon set for the 6 cardiology care topics.
- * Shared 40x40 grid, uniform 1.65px round stroke, and subtle brand accent fill.
+ * 6 minimalist, geometrically unified icons for the cardiology care topics.
+ * Uniform 48x48 grid, consistent 1.6px round strokes, zero visual clutter,
+ * and instant semantic clarity for each clinical topic.
  */
 export const ServiceTopicIcon: React.FC<{
   name: ServiceTopicIconName;
   size?: number;
   className?: string;
-}> = ({ name, size = 28, className }) => (
+}> = ({ name, size = 56, className }) => (
   <svg
-    viewBox="0 0 40 40"
+    viewBox="0 0 48 48"
     width={size}
     height={size}
     fill="none"
     stroke="currentColor"
-    strokeWidth="1.65"
+    strokeWidth="1.6"
     strokeLinecap="round"
     strokeLinejoin="round"
     className={className}
     aria-hidden="true"
     focusable="false"
   >
+    {/* 01 · Prevenção e check-up cardiológico: Estetoscópio minimalista */}
     {name === 'prevencao' && (
       <>
-        <path
-          d="M20 7.5L30.5 11.8V19.6C30.5 26.2 26 30.8 20 33C14 30.8 9.5 26.2 9.5 19.6V11.8L20 7.5Z"
-          fill="var(--icon-accent, currentColor)"
-          fillOpacity="0.14"
-        />
-        <path d="M20 24.4S14.8 21.1 14.8 17.6A2.9 2.9 0 0 1 20 15.9A2.9 2.9 0 0 1 25.2 17.6C25.2 21.1 20 24.4 20 24.4Z" />
-      </>
-    )}
-    {name === 'menopausa' && (
-      <>
         <circle
-          cx="25.5"
-          cy="14.5"
-          r="5.5"
+          cx="35"
+          cy="25"
+          r="5"
           fill="var(--icon-accent, currentColor)"
-          fillOpacity="0.18"
+          fillOpacity="0.2"
           stroke="none"
         />
-        <path d="M18.2 28.2S10 23.2 10 17.2A4.4 4.4 0 0 1 18.2 14.9A4.4 4.4 0 0 1 26.4 17.2C26.4 23.2 18.2 28.2 18.2 28.2Z" />
-        <path d="M22.5 31.2A12.2 12.2 0 0 0 31.8 17.5" />
+        <path d="M13 10V20C13 24.4 16.6 28 21 28C25.4 28 29 24.4 29 20V10" />
+        <path d="M11 10H15M27 10H31" />
+        <path d="M21 28V32C21 35.9 24.1 39 28 39C31.9 39 35 35.9 35 32V28" />
+        <circle cx="35" cy="25" r="3" />
       </>
     )}
-    {name === 'hormonal' && (
-      <>
-        <rect
-          x="10.5"
-          y="9"
-          width="19"
-          height="23"
-          rx="2.5"
-          fill="var(--icon-accent, currentColor)"
-          fillOpacity="0.14"
-        />
-        <path d="M16 9V7.5A1.5 1.5 0 0 1 17.5 6H22.5A1.5 1.5 0 0 1 24 7.5V9" />
-        <path d="M15 16.5L17 18.5L20.5 15" />
-        <path d="M23 17H25.5" />
-        <path d="M15 24.5L17 26.5L20.5 23" />
-        <path d="M23 25H25.5" />
-      </>
-    )}
-    {name === 'pressao' && (
-      <>
-        <circle
-          cx="20"
-          cy="21"
-          r="11"
-          fill="var(--icon-accent, currentColor)"
-          fillOpacity="0.14"
-        />
-        <path d="M13.2 26A8.4 8.4 0 1 1 26.8 26" />
-        <path d="M20 21L25.2 15.8" />
-        <circle cx="20" cy="21" r="1.8" fill="currentColor" stroke="none" />
-        <path d="M20 10V12.2M11.6 18.5H13.5M26.5 18.5H28.4" />
-      </>
-    )}
-    {name === 'metabolismo' && (
-      <>
-        <circle
-          cx="20"
-          cy="20"
-          r="11.5"
-          fill="var(--icon-accent, currentColor)"
-          fillOpacity="0.14"
-        />
-        <circle cx="20" cy="20" r="6.8" />
-        <path d="M8.5 20H14.6L17.2 15.5L20.5 24.5L23.2 18.4L24.8 20H31.5" />
-      </>
-    )}
-    {name === 'preop' && (
+
+    {/* 02 · Coração na menopausa: Coração + símbolo feminino minimalista */}
+    {name === 'menopausa' && (
       <>
         <path
-          d="M11 8.5H24.5L29.5 13.5V31.5H11V8.5Z"
+          d="M24 28.5C24 28.5 13 21.8 13 14.8A5.8 5.8 0 0 1 24 12.2A5.8 5.8 0 0 1 35 14.8C35 21.8 24 28.5 24 28.5Z"
           fill="var(--icon-accent, currentColor)"
-          fillOpacity="0.14"
+          fillOpacity="0.18"
         />
-        <path d="M24 8.5V14H29.5" />
-        <path d="M15.5 21.8L18.6 24.9L25 18.5" />
-        <path d="M15.5 14H20" />
+        <path d="M24 28.5V40" />
+        <path d="M19.5 34.5H28.5" />
+      </>
+    )}
+
+    {/* 03 · Avaliação antes da reposição hormonal: Balança de equilíbrio minimalista */}
+    {name === 'hormonal' && (
+      <>
+        <path d="M24 11V37" />
+        <path d="M16 37H32" />
+        <path d="M12 16H36" />
+        <path
+          d="M12 16L8.5 25.5H15.5L12 16Z"
+          fill="var(--icon-accent, currentColor)"
+          fillOpacity="0.16"
+        />
+        <path d="M8.5 25.5C8.5 27.4 10.1 29 12 29C13.9 29 15.5 27.4 15.5 25.5" />
+        <path
+          d="M36 16L32.5 25.5H39.5L36 16Z"
+          fill="var(--icon-accent, currentColor)"
+          fillOpacity="0.16"
+        />
+        <path d="M32.5 25.5C32.5 27.4 34.1 29 36 29C37.9 29 39.5 27.4 39.5 25.5" />
+      </>
+    )}
+
+    {/* 04 · Pressão alta: Mostrador de pressão arterial minimalista */}
+    {name === 'pressao' && (
+      <>
+        <path
+          d="M10 31A14 14 0 1 1 38 31Z"
+          fill="var(--icon-accent, currentColor)"
+          fillOpacity="0.16"
+          stroke="none"
+        />
+        <path d="M10 31A14 14 0 1 1 38 31" />
+        <path d="M24 31L31.5 22.5" />
+        <circle cx="24" cy="31" r="2.4" fill="currentColor" stroke="none" />
+        <path d="M24 17V20M13.5 22.5L15.8 24.2M34.5 22.5L32.2 24.2" />
+        <path d="M13 35H35" />
+      </>
+    )}
+
+    {/* 05 · Colesterol e diabetes: Gota de exame metabólico com nível equilibrado */}
+    {name === 'metabolismo' && (
+      <>
+        <path
+          d="M24 9C24 9 12.5 21.5 12.5 29C12.5 35.4 17.6 40 24 40C30.4 40 35.5 35.4 35.5 29C35.5 21.5 24 9 24 9Z"
+          fill="var(--icon-accent, currentColor)"
+          fillOpacity="0.16"
+        />
+        <path d="M16.5 29.5H20.5L22.5 25.5L25.5 33L27.5 29.5H31.5" />
+      </>
+    )}
+
+    {/* 06 · Avaliação pré-operatória: Prancheta de liberação médica com check */}
+    {name === 'preop' && (
+      <>
+        <rect
+          x="12"
+          y="11"
+          width="24"
+          height="28"
+          rx="3"
+          fill="var(--icon-accent, currentColor)"
+          fillOpacity="0.15"
+        />
+        <path d="M19 11V9.5A2.5 2.5 0 0 1 21.5 7H26.5A2.5 2.5 0 0 1 29 9.5V11" />
+        <path d="M18 19H30" />
+        <path d="M18 24H25" />
+        <path d="M18.5 31.5L21.5 34.5L28.5 27.5" />
       </>
     )}
   </svg>

@@ -720,21 +720,8 @@ main > section[id] {
 .stack-card__top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 16px;
-}
-
-.stack-card__icon-badge {
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
-  background-color: var(--card-icon-bg);
-  border: 1px solid var(--card-icon-border);
-  color: var(--card-icon-color);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
 }
 
 .stack-card__num {
@@ -749,9 +736,9 @@ main > section[id] {
 
 .stack-card__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.62fr);
   gap: clamp(24px, 4vw, 56px);
-  align-items: end;
+  align-items: center;
 }
 
 .stack-card__copy {
@@ -791,29 +778,24 @@ main > section[id] {
 .stack-card__visual {
   display: flex;
   justify-content: flex-end;
-  align-items: flex-end;
+  align-items: center;
 }
 
 .stack-card__art-frame {
-  width: clamp(148px, 16vw, 206px);
+  width: clamp(132px, 14vw, 176px);
   aspect-ratio: 1 / 1;
   border-radius: 16px;
   background-color: var(--card-art-bg);
   border: 1px solid var(--card-art-border);
-  padding: 18px;
+  color: var(--card-icon-color);
   display: flex;
   align-items: center;
   justify-content: center;
-  transform: rotate(2.2deg);
 }
 
-.stack-card[data-stack-tilt='left'] .stack-card__art-frame {
-  transform: rotate(-2.2deg);
-}
-
-.stack-card__art {
-  width: 100%;
-  height: 100%;
+.stack-card__topic-icon {
+  width: 54%;
+  height: 54%;
 }
 
 @media (max-width: 900px) {
@@ -832,6 +814,9 @@ main > section[id] {
     min-height: auto;
     border-radius: 16px;
   }
+  .stack-card__top {
+    justify-content: center;
+  }
   .stack-card__grid {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -841,13 +826,12 @@ main > section[id] {
     text-align: center;
   }
   .stack-card__visual {
+    order: -1;
     justify-content: center;
   }
-  .stack-card__art-frame,
-  .stack-card[data-stack-tilt='left'] .stack-card__art-frame {
-    width: 126px;
-    padding: 12px;
-    transform: none;
+  .stack-card__art-frame {
+    width: 96px;
+    border-radius: 14px;
   }
 }
 

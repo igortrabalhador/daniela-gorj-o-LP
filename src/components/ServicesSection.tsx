@@ -1,6 +1,6 @@
 import React from 'react';
 import { SITE_CONFIG } from '../config/siteConfig';
-import { BrandIllustration, ServiceTopicIcon } from './BrandAssets';
+import { ServiceTopicIcon } from './BrandAssets';
 
 /**
  * Dobra 4 — Atendimentos
@@ -35,14 +35,10 @@ export const ServicesSection: React.FC = () => {
               <article
                 className={`stack-card stack-card--${item.theme}`}
                 data-stack-card
-                data-stack-tilt={idx % 2 === 0 ? 'right' : 'left'}
               >
                 <div className="stack-card__shade" data-stack-shade aria-hidden="true" />
 
                 <div className="stack-card__top">
-                  <span className="stack-card__icon-badge" aria-hidden="true">
-                    <ServiceTopicIcon name={item.icon} size={28} />
-                  </span>
                   <span className="stack-card__num" aria-hidden="true">
                     {item.number}
                   </span>
@@ -57,9 +53,10 @@ export const ServicesSection: React.FC = () => {
 
                   <div className="stack-card__visual" aria-hidden="true">
                     <div className="stack-card__art-frame">
-                      <BrandIllustration
-                        name={item.illustration}
-                        className="stack-card__art"
+                      <ServiceTopicIcon
+                        name={item.icon}
+                        size={76}
+                        className="stack-card__topic-icon"
                       />
                     </div>
                   </div>
