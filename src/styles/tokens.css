@@ -42,7 +42,7 @@
 
   /* Layout metrics */
   --wrap-max: 1220px;
-  --gutter-x: clamp(20px, 4.5vw, 56px);
+  --gutter-x: clamp(24px, 5.5vw, 56px);
   --header-h: 72px;
   --mobile-bar-h: 76px;
 }
