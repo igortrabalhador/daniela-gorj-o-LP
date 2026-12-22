@@ -114,6 +114,76 @@ export const App: React.FC = () => {
           },
         });
 
+        // Arcos do hero: desenham-se atrás do nome, de dentro para fora
+        gsap.fromTo(
+          '[data-hero-arc]',
+          { strokeDashoffset: 1 },
+          { strokeDashoffset: 0, duration: 1.5, ease: 'power2.inOut', stagger: 0.14, delay: 0.35 },
+        );
+
+        // Revelação em arco: a seção escura sobe com a forma do arco do hero e se abre
+        const isWide = window.matchMedia('(min-width: 768px)').matches;
+        const archRadius = isWide ? 420 : 170;
+        gsap.fromTo(
+          '[data-arch-reveal]',
+          {
+            clipPath: `inset(0% ${isWide ? 9 : 5}% 0% ${isWide ? 9 : 5}% round ${archRadius}px ${archRadius}px 0px 0px)`,
+          },
+          {
+            clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)',
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '[data-arch-reveal]',
+              start: 'top 92%',
+              end: 'top 18%',
+              scrub: 0.4,
+            },
+          },
+        );
+
+        // Cantos da moldura editorial encaixam-se nas fotos
+        gsap.utils.toArray<HTMLElement>('[data-corner]').forEach((corner) => {
+          gsap.from(corner, {
+            scale: 0,
+            duration: 0.9,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: corner.parentElement, start: 'top 68%', once: true },
+          });
+        });
+
+        // Percurso da consulta: a linha avança com a leitura
+        gsap.fromTo(
+          '[data-steps-fill]',
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.steps-rail',
+              start: 'top 58%',
+              end: 'bottom 62%',
+              scrub: 0.4,
+            },
+          },
+        );
+
+        // Selo oficial: o anel de texto gira com a rolagem
+        gsap.fromTo(
+          '[data-seal-ring]',
+          { rotation: -50, svgOrigin: '140 140' },
+          {
+            rotation: 40,
+            svgOrigin: '140 140',
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.closing-band',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.6,
+            },
+          },
+        );
+
         // 3. Menopause Quote Scroll Reveal (Revelar no scroll word-by-word)
         const quoteWords = gsap.utils.toArray<HTMLElement>('[data-reveal-word]');
         if (quoteWords.length > 0) {

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { SITE_CONFIG } from '../config/siteConfig';
+import { LineIcon } from './LineIcons';
 import { ScheduleCta } from './ScheduleCta';
 
 export const IdentificationSection: React.FC = () => {
@@ -42,7 +43,9 @@ export const IdentificationSection: React.FC = () => {
                     0{idx + 1}
                   </span>
                   <span className="signal-row__text">{signal}</span>
-                  <span className="signal-row__dot" aria-hidden="true" />
+                  <span className="signal-row__icon" aria-hidden="true">
+                    <LineIcon name={identification.signalIcons[idx]} />
+                  </span>
                 </button>
               </li>
             );

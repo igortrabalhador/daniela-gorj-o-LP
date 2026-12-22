@@ -1,6 +1,6 @@
 import React from 'react';
 import { SITE_CONFIG } from '../config/siteConfig';
-import { ServiceTopicIcon } from './BrandAssets';
+import { ServiceArt } from './LineIcons';
 
 /**
  * Dobra 4 — Atendimentos
@@ -38,13 +38,11 @@ export const ServicesSection: React.FC = () => {
               >
                 <div className="stack-card__shade" data-stack-shade aria-hidden="true" />
 
-                <div className="stack-card__top">
+                <div className="stack-card__grid">
                   <span className="stack-card__num" aria-hidden="true">
                     {item.number}
                   </span>
-                </div>
 
-                <div className="stack-card__grid">
                   <div className="stack-card__copy">
                     <h3 className="stack-card__title">{item.title}</h3>
                     <p className="stack-card__summary">{item.description}</p>
@@ -52,12 +50,8 @@ export const ServicesSection: React.FC = () => {
                   </div>
 
                   <div className="stack-card__visual" aria-hidden="true">
-                    <div className="stack-card__art-frame">
-                      <ServiceTopicIcon
-                        name={item.icon}
-                        size={76}
-                        className="stack-card__topic-icon"
-                      />
+                    <div className="stack-card__arch">
+                      <ServiceArt name={item.icon} />
                     </div>
                   </div>
                 </div>

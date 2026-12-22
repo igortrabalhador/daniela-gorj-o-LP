@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { SITE_CONFIG, type InstagramVideoItem } from '../config/siteConfig';
 import { BrandIcon } from './BrandAssets';
+import { ArrowOut, Stars } from './LineIcons';
 
 export const SocialProofSection: React.FC = () => {
   const { socialProof, doctor } = SITE_CONFIG;
@@ -34,13 +35,7 @@ export const SocialProofSection: React.FC = () => {
             <div>
               <div className="google-card__score-row">
                 <span className="google-card__rating">{socialProof.googleRating}</span>
-                <span
-                  className="google-card__stars"
-                  role="img"
-                  aria-label="Avaliação 5,0 de 5 estrelas no Google"
-                >
-                  ★★★★★
-                </span>
+                <Stars label="Avaliação 5,0 de 5 estrelas no Google" />
               </div>
 
               <div style={{ marginTop: 22 }}>
@@ -88,7 +83,7 @@ export const SocialProofSection: React.FC = () => {
               className="editorial-link"
             >
               <span>Ver no Google</span>
-              <span aria-hidden="true">↗</span>
+              <ArrowOut />
             </a>
           </div>
 

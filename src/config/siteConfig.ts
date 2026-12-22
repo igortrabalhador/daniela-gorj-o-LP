@@ -44,7 +44,7 @@ export interface ConsultationStep {
   number: string;
   title: string;
   description: string;
-  illustration: 'caminho-s' | 'coracao-circulacao' | 'prancheta-checklist' | 'ritmo-arco';
+  icon: 'conversa' | 'avaliacao' | 'exames' | 'plano';
 }
 
 export interface InstagramVideoItem {
@@ -133,6 +133,8 @@ export const SITE_CONFIG = {
       'Vontade de entender se a reposição hormonal é segura para você.',
       'Histórico de doença do coração na família.',
     ],
+    // Um ícone por sinal, na mesma ordem da lista acima
+    signalIcons: ['pressao', 'colesterol', 'palpitacao', 'hormonio', 'familia'],
   },
 
   menopause: {
@@ -231,9 +233,13 @@ export const SITE_CONFIG = {
     heading: 'Dra. Daniela Gorjão, cardiologista em Salvador',
     body: 'Médica pela Universidade Federal do Ceará, com pós-graduação pela UFPR e título de especialista em Cardiologia pela Sociedade Brasileira de Cardiologia. São 29 anos de medicina, hoje dedicados ao cuidado do coração da mulher em Salvador.',
     credentials: [
-      { label: 'Graduação', value: 'Universidade Federal do Ceará (UFC)' },
-      { label: 'Pós-graduação', value: 'Universidade Federal do Paraná (UFPR)' },
-      { label: 'Título de especialista', value: 'Sociedade Brasileira de Cardiologia (SBC)' },
+      { label: 'Graduação', value: 'Universidade Federal do Ceará (UFC)', icon: 'graduacao' },
+      { label: 'Pós-graduação', value: 'Universidade Federal do Paraná (UFPR)', icon: 'posgraduacao' },
+      {
+        label: 'Título de especialista',
+        value: 'Sociedade Brasileira de Cardiologia (SBC)',
+        icon: 'especialista',
+      },
     ],
     image: './images/daniela-consultorio.webp',
     imageWidth: 819,
@@ -256,25 +262,25 @@ export const SITE_CONFIG = {
         title: 'Conversa',
         description:
           'Sua história, seus sintomas, sua fase de vida e seu histórico familiar.',
-        illustration: 'caminho-s',
+        icon: 'conversa',
       },
       {
         number: '02',
         title: 'Avaliação',
         description: 'Exame físico e análise do seu risco cardiovascular.',
-        illustration: 'coracao-circulacao',
+        icon: 'avaliacao',
       },
       {
         number: '03',
         title: 'Exames',
         description: 'Pedidos só quando indicados para o seu caso.',
-        illustration: 'prancheta-checklist',
+        icon: 'exames',
       },
       {
         number: '04',
         title: 'Plano e acompanhamento',
         description: 'Orientações claras e retornos combinados.',
-        illustration: 'ritmo-arco',
+        icon: 'plano',
       },
     ] as ConsultationStep[],
   },

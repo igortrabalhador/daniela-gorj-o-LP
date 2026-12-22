@@ -1,6 +1,6 @@
 import React from 'react';
 import { SITE_CONFIG } from '../config/siteConfig';
-import { BrandIcon } from './BrandAssets';
+import { ArrowOut, LineIcon } from './LineIcons';
 
 export const LocationSection: React.FC = () => {
   const { location, clinic } = SITE_CONFIG;
@@ -21,7 +21,7 @@ export const LocationSection: React.FC = () => {
             <div className="location-rows">
               <div className="location-row">
                 <span className="location-row__icon" aria-hidden="true">
-                  <BrandIcon name="localizacao" size={22} />
+                  <LineIcon name="localizacao" />
                 </span>
                 <div>
                   <p className="location-row__label">Endereço</p>
@@ -31,7 +31,7 @@ export const LocationSection: React.FC = () => {
 
               <div className="location-row">
                 <span className="location-row__icon" aria-hidden="true">
-                  <BrandIcon name="horario" size={22} />
+                  <LineIcon name="horario" />
                 </span>
                 <div>
                   <p className="location-row__label">Horário</p>
@@ -41,7 +41,7 @@ export const LocationSection: React.FC = () => {
 
               <div className="location-row">
                 <span className="location-row__icon" aria-hidden="true">
-                  <BrandIcon name="clinica" size={22} />
+                  <LineIcon name="chegada" />
                 </span>
                 <div>
                   <p className="location-row__label">Chegada</p>
@@ -57,7 +57,7 @@ export const LocationSection: React.FC = () => {
               className="editorial-link"
             >
               <span>Ver rota no Google Maps</span>
-              <span aria-hidden="true">↗</span>
+              <ArrowOut />
             </a>
           </div>
 

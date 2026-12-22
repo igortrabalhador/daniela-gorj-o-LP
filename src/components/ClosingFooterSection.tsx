@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { SITE_CONFIG } from '../config/siteConfig';
-import { BrandIcon } from './BrandAssets';
+import { BrandCircularSeal, BrandIcon, BrandPattern } from './BrandAssets';
 import { ScheduleCta } from './ScheduleCta';
 
 interface ClosingFooterProps {
@@ -26,13 +26,17 @@ export const ClosingFooterSection: React.FC<ClosingFooterProps> = ({ footerRef }
       <section className="closing-band" aria-labelledby="closing-cta-heading">
         <div className="expanding-card-wrap">
           <div className="expanding-card" data-theme="escuro" data-expanding-card>
-            <div className="expanding-card__inner">
+            <BrandPattern className="expanding-card__pattern" />
+            <div className="wrap expanding-card__inner">
+              <div className="expanding-card__copy">
               <h2 id="closing-cta-heading" className="expanding-card__h2">
                 {closingCta.headingLine1}{' '}
                 <span className="expanding-card__h2-accent">{closingCta.headingLine2}</span>
               </h2>
               <p className="expanding-card__body">{closingCta.body}</p>
               <ScheduleCta location="rodape-chamada" variant="light" />
+              </div>
+              <BrandCircularSeal className="expanding-card__seal" />
             </div>
           </div>
         </div>

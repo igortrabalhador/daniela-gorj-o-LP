@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { SITE_CONFIG } from '../config/siteConfig';
-import { BrandIllustration } from './BrandAssets';
+import { LineIcon } from './LineIcons';
 import { ScheduleCta } from './ScheduleCta';
 
 export const ConsultationSection: React.FC = () => {
@@ -62,6 +62,9 @@ export const ConsultationSection: React.FC = () => {
         </div>
 
         <ol className="steps-rail" aria-label="Etapas da primeira consulta">
+          <li className="steps-rail__track" role="presentation" aria-hidden="true">
+            <span className="steps-rail__fill" data-steps-fill />
+          </li>
           {consultation.steps.map((step, idx) => (
             <li
               key={step.number}
@@ -70,21 +73,21 @@ export const ConsultationSection: React.FC = () => {
               }}
               data-step-index={idx}
               data-active={activeStep === idx}
+              data-done={idx <= activeStep}
               className="step-card"
               onMouseEnter={() => setActiveStep(idx)}
               onClick={() => setActiveStep(idx)}
             >
-              <div className="step-card__head">
+              <span className="step-card__node" aria-hidden="true">
+                <LineIcon name={step.icon} />
+              </span>
+              <div>
                 <span className="step-card__num" aria-hidden="true">
                   {step.number}
                 </span>
-                <BrandIllustration
-                  name={step.illustration}
-                  className="step-card__art"
-                />
+                <h3 className="step-card__title">{step.title}</h3>
+                <p className="step-card__desc">{step.description}</p>
               </div>
-              <h3 className="step-card__title">{step.title}</h3>
-              <p className="step-card__desc">{step.description}</p>
             </li>
           ))}
         </ol>

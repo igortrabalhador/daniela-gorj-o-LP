@@ -22,6 +22,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ heroRef }) => {
           <span className="hero-billboard__word hero-billboard__word--right">GORJÃO</span>
         </div>
 
+        <svg
+          className="hero-arcs"
+          viewBox="0 78 520 482"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path pathLength={1} data-hero-arc d="M70 560V340A190 190 0 0 1 450 340V560" />
+          <path pathLength={1} data-hero-arc d="M36 560V340A224 224 0 0 1 484 340V560" />
+          <path pathLength={1} data-hero-arc d="M2 560V340A258 258 0 0 1 518 340V560" />
+        </svg>
+
         <div className="hero-billboard__media" data-hero-media>
           <img
             src={hero.image}
